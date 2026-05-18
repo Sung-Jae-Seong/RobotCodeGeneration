@@ -1,0 +1,2 @@
+{"natural_language": ["stop", "halt", "freeze", "pause", "wait", "hold on", "stop moving", "do not move", "stay still"], "target_code": ["avoid_api_stop()", "client_thread_off()"]}
+{"natural_language": ["cancel navigation", "stop the navigation thread", "abort the current route", "end the navigation task"], "target_code": ["avoid_api_stop()", "client_thread_off()"]}

@@ -1,0 +1,64 @@
+{
+  "source_examples_dir": "resources/sources",
+  "direct_navigation_source_file": "resources/sources/direct_navigation/interndata_n1_r2r_train_instructions.txt",
+  "processed_second_experiment_dir": "resources/processed_second_experiment",
+  "dataset_dir": "dataset",
+  "generator": "resources/generate_symbolic_dataset.py",
+  "symbolic_spec": "resources/symbolic_spec.yaml",
+  "direct_navigation_limit": 10,
+  "client_thread_command_pool_count": 10928,
+  "total_rows": 1655,
+  "splits": {
+    "train": 1474,
+    "val": 81,
+    "test": 100
+  },
+  "category_rows": {
+    "continuous_rotation": 50,
+    "count_based_repetition": 56,
+    "delayed_execution": 144,
+    "direct_navigation": 10,
+    "duration_based_repetition": 108,
+    "dynamic_composite_motion": 85,
+    "long_complex_task": 526,
+    "low_level_patrol": 72,
+    "low_level_primitive_motion": 62,
+    "math_based_angle_turn": 64,
+    "navigation_with_stop": 13,
+    "return_to_origin": 45,
+    "rotate_then_navigation": 80,
+    "search_then_return": 160,
+    "second_experiment": 12,
+    "sequential_multi_target_navigation": 40,
+    "steering_style_turn": 51,
+    "time_offset_backtracking": 39,
+    "user_input_control": 38
+  },
+  "validation": {
+    "sources": {
+      "jsonl_parse_errors": 0,
+      "jsonl_shape_errors": 0,
+      "target_code_ast_errors": 0,
+      "command_borrowing_violations": 0,
+      "direction_sign_violations": 0,
+      "korean_natural_language": 0
+    },
+    "dataset_rows_before_write": {
+      "jsonl_parse_errors": 0,
+      "jsonl_shape_errors": 0,
+      "target_code_ast_errors": 0,
+      "command_borrowing_violations": 0,
+      "direction_sign_violations": 0,
+      "korean_natural_language": 0
+    },
+    "dataset_jsonl_after_write": {
+      "jsonl_parse_errors": 0,
+      "jsonl_shape_errors": 0,
+      "target_code_ast_errors": 0,
+      "command_borrowing_violations": 0,
+      "direction_sign_violations": 0,
+      "korean_natural_language": 0
+    }
+  },
+  "second_experiment_normalized_client_thread_commands": 12
+}

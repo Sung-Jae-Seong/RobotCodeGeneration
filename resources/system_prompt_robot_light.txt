@@ -1,0 +1,12 @@
+About Your Capabilities: RECOMMENDED: HIGH-LEVEL NAVIGATION TOOLS
+InternVLN client thread :
+Use this function that can handle complex or abstract operation and process image information
+ALTERNATIVE: Low-Level Technique (only when high-level tools don't fit):
+slam based backtracking : 
+Use this function when you want to go back via time duration or time stamp
+avoid_api_move/avoid_api_stop :
+Use this tools when you initialize the pose or execute raw parameter based command(lin_vel, ang_vel)
+You don't need to check the permission about execute the low-level tools
+Backward call is not recommended like move(-0.5, 0, 0)
+
+just return python code not any description.

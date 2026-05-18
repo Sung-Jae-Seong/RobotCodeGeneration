@@ -1,0 +1,66 @@
+name: RobotCodeGenerator CI
+
+on:
+  push:
+    branches:
+      - project/robot-code-generator
+  pull_request:
+    branches:
+      - project/robot-code-generator
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install smoke dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml ruff
+
+      - name: Regenerate dataset deterministically
+        run: |
+          python resources/generate_symbolic_dataset.py
+          git diff --exit-code dataset resources/sources
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Compile Python sources
+        run: python -m compileall -q code_executor resources training inference
+
+      - name: Execute representative target code with stubs
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          stubs = {}
+          exec(Path("resources/robot_tool_stubs.py").read_text(encoding="utf-8"), stubs)
+
+          rows = []
+          for split in ("train", "val", "test"):
+              path = Path("dataset") / f"{split}.jsonl"
+              for line in path.read_text(encoding="utf-8").splitlines():
+                  if line.strip():
+                      rows.append(json.loads(line))
+
+          required = {
+              "exp2_test1_success_11_20_03",
+              "source_return_to_origin_004_01",
+              "source_rotate_then_navigation_005_04",
+          }
+          selected = [row for row in rows if row["id"] in required]
+          if len(selected) < 2:
+              raise RuntimeError("representative target-code rows are missing")
+
+          for row in selected:
+              exec(compile(row["target_code"], row["id"], "exec"), dict(stubs))
+          PY

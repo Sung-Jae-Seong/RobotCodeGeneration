@@ -1,0 +1,20 @@
+{"natural_language": ["go forward 1m", "go foward 1m", "move forward one meter", "drive straight ahead for one meter"], "target_code": ["avoid_api_move(x=1.0, y=0.0, z=0.0, time=1.0)"]}
+{"natural_language": ["go forward a little", "move foward a little", "move ahead slowly", "creep forward"], "target_code": ["avoid_api_move(x=0.3, y=0.0, z=0.0, time=1.0)"]}
+{"natural_language": ["back up 1m", "move backward one meter", "reverse one meter"], "target_code": ["avoid_api_move(x=-1.0, y=0.0, z=0.0, time=1.0)"]}
+{"natural_language": ["back up a little", "reverse slowly", "move back just a bit"], "target_code": ["avoid_api_move(x=-0.3, y=0.0, z=0.0, time=1.0)"]}
+{"natural_language": ["strafe left 1m", "slide left one meter", "move sideways left one meter"], "target_code": ["avoid_api_move(x=0.0, y=1.0, z=0.0, time=1.0)"]}
+{"natural_language": ["strafe right 1m", "slide right one meter", "move sideways right one meter"], "target_code": ["avoid_api_move(x=0.0, y=-1.0, z=0.0, time=1.0)"]}
+{"natural_language": ["nudge left", "sidestep left a little", "shift left slightly"], "target_code": ["avoid_api_move(x=0.0, y=0.3, z=0.0, time=1.0)"]}
+{"natural_language": ["nudge right", "sidestep right a little", "shift right slightly"], "target_code": ["avoid_api_move(x=0.0, y=-0.3, z=0.0, time=1.0)"]}
+{"natural_language": ["turn left", "rotate left in place", "spin counterclockwise"], "target_code": ["avoid_api_move(x=0.0, y=0.0, z=1.0, time=1.0)"]}
+{"natural_language": ["turn right", "rotate right in place", "spin clockwise"], "target_code": ["avoid_api_move(x=0.0, y=0.0, z=-1.0, time=1.0)"]}
+{"natural_language": ["turn left slowly", "rotate counterclockwise slowly", "make a gentle left turn in place"], "target_code": ["avoid_api_move(x=0.0, y=0.0, z=0.4, time=1.0)"]}
+{"natural_language": ["turn right slowly", "rotate clockwise slowly", "make a gentle right turn in place"], "target_code": ["avoid_api_move(x=0.0, y=0.0, z=-0.4, time=1.0)"]}
+{"natural_language": ["move diagonally forward left", "go forward-left", "drive ahead to the left"], "target_code": ["avoid_api_move(x=0.5, y=0.5, z=0.0, time=1.0)"]}
+{"natural_language": ["move diagonally forward right", "go forward-right", "drive ahead to the right"], "target_code": ["avoid_api_move(x=0.5, y=-0.5, z=0.0, time=1.0)"]}
+{"natural_language": ["move diagonally backward left", "back up to the left", "reverse-left"], "target_code": ["avoid_api_move(x=-0.5, y=0.5, z=0.0, time=1.0)"]}
+{"natural_language": ["move diagonally backward right", "back up to the right", "reverse-right"], "target_code": ["avoid_api_move(x=-0.5, y=-0.5, z=0.0, time=1.0)"]}
+{"natural_language": ["arc forward left", "curve left while moving forward", "drive in a left arc"], "target_code": ["avoid_api_move(x=0.5, y=0.0, z=0.5, time=1.0)"]}
+{"natural_language": ["arc forward right", "curve right while moving forward", "drive in a right arc"], "target_code": ["avoid_api_move(x=0.5, y=0.0, z=-0.5, time=1.0)"]}
+{"natural_language": ["move forward fast", "drive ahead quickly", "surge forward"], "target_code": ["avoid_api_move(x=0.8, y=0.0, z=0.0, time=1.0)"]}
+{"natural_language": ["reverse fast", "back up quickly", "move backward fast"], "target_code": ["avoid_api_move(x=-0.8, y=0.0, z=0.0, time=1.0)"]}
